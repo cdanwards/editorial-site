@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
     title: "Ignite Cookbook",
     kind: "Open source",
     role: "Creator",
-    stack: ["React", "TypeScript", "Docs"],
+    stack: ["Docusaurus", "React", "TypeScript"],
     standfirst:
       "An educational resource for the React Native community: tested recipes for Ignite, Infinite Red's React Native boilerplate.",
     blocks: [
@@ -145,13 +145,14 @@ export const PROJECTS: Project[] = [
       },
       {
         heading: "Decisions",
-        text: "I created the Cookbook as an open source site of short recipes that anyone can contribute to. Each recipe solves one problem in an Ignite app.",
+        text: "I started the Cookbook in August 2022 as an open source Docusaurus site of short recipes that anyone can contribute to. Each recipe solves one problem in an Ignite app. Ignite's maintainers reviewed every recipe before it went in, and we updated recipes for each new Ignite version as time allowed.",
       },
       {
         heading: "Result",
-        text: "The community has one shared reference for working patterns, and Infinite Red has a public record of how it builds React Native apps.",
+        text: "More than 30 recipes from more than 20 contributors. The community has one shared reference for working patterns, and Infinite Red has a public record of how it builds React Native apps.",
       },
     ],
+    link: { href: "https://ignitecookbook.com", label: "ignitecookbook.com" },
   },
   {
     slug: "codeword",
