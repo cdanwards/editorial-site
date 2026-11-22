@@ -159,7 +159,7 @@ export const PROJECTS: Project[] = [
     title: "Codeword",
     kind: "Personal project",
     role: "Design and engineering",
-    stack: ["React Native", "Expo Router", "Supabase", "Zustand", "Zod"],
+    stack: ["React Native", "Expo Router", "EAS", "Supabase", "Zustand", "Zod"],
     standfirst:
       "A multiplayer word game. Every player gets a secret target and a word, and you eliminate your target by getting them to say it out loud.",
     pull: "The app keeps score. The game happens in the room.",
@@ -170,11 +170,11 @@ export const PROJECTS: Project[] = [
       },
       {
         heading: "Decisions",
-        text: "Supabase handles auth and realtime game state, Zustand holds client state, Zod validates everything that crosses the network, and Expo Router handles navigation.",
+        text: "Supabase handles auth, realtime game state and push notifications, which go out through a Supabase Edge Function. Zustand holds client state, Zod validates everything that crosses the network, Expo Router handles navigation, and EAS builds and ships the app.",
       },
       {
         heading: "Result",
-        text: "The game is built, and a TestFlight beta is next.",
+        text: "The game is built and playable end to end, from creating a game to the last player standing.",
       },
     ],
     link: { href: "https://github.com/cdanwards/Codeword", label: "Source on GitHub" },

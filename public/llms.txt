@@ -18,7 +18,7 @@ Dan Edwards is a Staff Software Engineer with over ten years of experience build
 - [An agentic workflow that ships production code](https://danedwards.us/work/agentic-workflow): How Dan works with coding agents: specs, context, parallel worktrees, and automated checks
 - [Real-time chat for thousands at once](https://danedwards.us/work/real-time-chat): Real-time chat on web and mobile, built on Stream, that drove a 40% increase in engagement
 - [Ignite Cookbook](https://danedwards.us/work/ignite-cookbook): An educational resource Dan created for Ignite, Infinite Red's React Native boilerplate
-- [Codeword](https://danedwards.us/work/codeword): A multiplayer word game built with React Native, Expo Router, Supabase, Zustand, and Zod
+- [Codeword](https://danedwards.us/work/codeword): A multiplayer word game built with React Native, Expo Router, EAS, Supabase, Zustand, and Zod, with realtime game state and push notifications
 
 ## More projects
 
