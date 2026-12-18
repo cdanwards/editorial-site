@@ -47,7 +47,8 @@ function build(): string {
 
     "## More projects",
     MORE_PROJECTS.map(
-      (p) => `- [${p.title}](${p.href}): ${p.text} Stack: ${p.stack.join(", ")}.`
+      (p) =>
+        `- ${p.href ? `[${p.title}](${p.href})` : p.title}: ${p.text} Stack: ${p.stack.join(", ")}.`
     ).join("\n"),
 
     "## Experience",

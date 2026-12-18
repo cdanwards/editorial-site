@@ -2,7 +2,12 @@
    Internal links are plain anchors on purpose. Cross-document view
    transitions only run on real page loads, which next/link would bypass. */
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Fraunces,
+  Grenze_Gotisch,
+  Instrument_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import "./editorial.css";
 
@@ -17,6 +22,13 @@ const display = Fraunces({
 const text = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-text",
+  display: "swap",
+});
+
+// Blackletter accent. Use it for two to five words at a time, never for text.
+const gothic = Grenze_Gotisch({
+  subsets: ["latin"],
+  variable: "--font-gothic",
   display: "swap",
 });
 
@@ -105,7 +117,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`ed ${display.variable} ${text.variable} ${mono.variable}`}>
+      <body className={`ed ${display.variable} ${gothic.variable} ${text.variable} ${mono.variable}`}>
+        {/* Roughens the edges of static blackletter so it reads as printed
+            ink. Applied with `filter: url(#ed-ink)` in editorial.css. */}
+        <svg className="ed-defs" aria-hidden="true" focusable="false">
+          <filter id="ed-ink">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" />
+            <feDisplacementMap in="SourceGraphic" scale="1.6" />
+          </filter>
+        </svg>
         <header className="ed-grid ed-header ed-label">
           <a className="ed-name" href="/">
             Dan Edwards
@@ -121,8 +141,9 @@ export default function RootLayout({
 
         <footer className="ed-grid ed-footer ed-label">
           <p>
-            Colophon: set in Fraunces, Instrument Sans and JetBrains Mono.
-            Built with Next.js and plain CSS. Last edited November 2026.
+            Colophon: set in Fraunces, Grenze Gotisch, Instrument Sans and
+            JetBrains Mono.
+            Built with Next.js and plain CSS. Last edited December 2026.
           </p>
         </footer>
       </body>

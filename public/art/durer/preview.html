@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Art direction page: every traced Dürer knot piece in both site
+     palettes. Kept as a record of the exploration. -->
+<meta charset="utf-8">
+<title>Dürer knots preview</title>
+<style>
+  body { margin: 0; font: 12px ui-monospace, monospace; }
+  section { padding: 24px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; align-items: center; }
+  .light { background: #f2c81f; color: #c4150a; }
+  .dark { background: #0d0c0b; color: #e8d21d; }
+  figure { margin: 0; text-align: center; }
+  i { display: block; width: 100%; background: currentColor;
+      mask: var(--src) center / contain no-repeat; -webkit-mask: var(--src) center / contain no-repeat; }
+  .roundel i { aspect-ratio: 1; }
+  .corner i { aspect-ratio: 1.15; }
+  figcaption { margin-top: 6px; }
+  .light figcaption { color: #0d0d0d; } .dark figcaption { color: #efe8da; }
+</style>
+<body></body>
+<script>
+  const names = ["knot-1-heart","knot-2-tablet","knot-3-medallion","knot-4-circles","knot-5-shield","knot-6-systems"];
+  for (const theme of ["light","dark"]) for (const part of ["roundel","corner"]) {
+    const s = document.createElement("section"); s.className = `${theme} ${part}`;
+    s.innerHTML = names.map(n => `<figure><i style="--src:url(durer-${n}-${part}.svg)"></i><figcaption>${n}-${part}</figcaption></figure>`).join("");
+    document.body.append(s);
+  }
+</script>

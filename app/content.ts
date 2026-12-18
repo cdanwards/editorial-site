@@ -193,7 +193,8 @@ export interface SideProject {
   title: string;
   text: string;
   stack: string[];
-  href: string;
+  /** Public URL. Leave it out when there is none: never link a private repo. */
+  href?: string;
 }
 
 export const MORE_PROJECTS: SideProject[] = [
@@ -201,7 +202,6 @@ export const MORE_PROJECTS: SideProject[] = [
     title: "HeyNbr",
     text: "A SaaS platform for neighborhood associations and HOAs to manage their communities, with subdomain-based multi-tenancy.",
     stack: ["React", "tRPC", "PostgreSQL", "Prisma"],
-    href: "https://github.com/cdanwards/heynbr",
   },
   {
     title: "Inspiration",

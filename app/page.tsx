@@ -1,17 +1,21 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- plain anchors keep
    navigations as real page loads for cross-document view transitions. */
 import { LINKS, MORE_PROJECTS, PROJECTS, STRENGTHS } from "./content";
+import { DiagonalFlourishes, Roundel } from "./durer";
+import { VineFrame } from "./vine-frame";
 
 export default function EditorialHome() {
   return (
     <>
       <section className="ed-grid ed-hero">
-        <p className="ed-label">Staff software engineer, Infinite Red</p>
+        <VineFrame />
+        <p className="ed-label">Staff software engineer</p>
         <h1>
           I take mobile products from architecture to the{" "}
           <em>App Store</em>, and keep them shipping.
         </h1>
-        <p className="ed-lede">
+        <p className="ed-lede ed-diag">
+          <DiagonalFlourishes knot="6-systems" />
           Over ten years of experience building production apps for web and
           mobile. At Infinite Red I own mobile architecture, design systems
           and engineering standards for consumer products that serve hundreds
@@ -20,7 +24,8 @@ export default function EditorialHome() {
         </p>
       </section>
 
-      <section aria-labelledby="focus-label">
+      <section className="ed-roundel-host" aria-labelledby="focus-label">
+        <Roundel knot="2-tablet" place="focus" />
         <div className="ed-grid ed-section-head">
           <h2 id="focus-label" className="ed-label">
             Focus
@@ -71,13 +76,22 @@ export default function EditorialHome() {
         <ul className="ed-more">
           {MORE_PROJECTS.map((p) => (
             <li key={p.title}>
-              <a className="ed-grid" href={p.href}>
-                <span className="ed-more-title">{p.title}</span>
-                <span className="ed-more-text">{p.text}</span>
-                <span className="ed-label ed-more-stack">
-                  {p.stack.join(" / ")}
-                </span>
-              </a>
+              {(() => {
+                const row = (
+                  <>
+                    <span className="ed-more-title">{p.title}</span>
+                    <span className="ed-more-text">{p.text}</span>
+                    <span className="ed-label ed-more-stack">
+                      {p.stack.join(" / ")}
+                    </span>
+                  </>
+                );
+                return p.href ? (
+                  <a className="ed-grid ed-more-row" href={p.href}>{row}</a>
+                ) : (
+                  <div className="ed-grid ed-more-row">{row}</div>
+                );
+              })()}
             </li>
           ))}
         </ul>
@@ -85,14 +99,16 @@ export default function EditorialHome() {
 
       <section className="ed-grid ed-currently">
         <h2 className="ed-label">Currently</h2>
-        <p>
+        <p className="ed-diag">
+          <DiagonalFlourishes knot="3-medallion" />
           Staff engineer at Infinite Red, working remotely from Greenville,
           South Carolina. Off the clock: lifting, running, learning to draw,
           and playing Magic with my kids.
         </p>
       </section>
 
-      <section className="ed-grid ed-contact">
+      <section className="ed-grid ed-contact ed-roundel-host">
+        <Roundel knot="5-shield" place="contact" />
         <h2 className="ed-label">Contact</h2>
         <a className="ed-mail" href={`mailto:${LINKS.email}`}>
           {LINKS.email}

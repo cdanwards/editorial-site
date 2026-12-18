@@ -17,19 +17,19 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#143433",
-          color: "#f3ecdd",
+          background: "#0d0c0b",
+          color: "#efe8da",
         }}
       >
-        <div style={{ fontSize: 24, letterSpacing: 4, color: "#a9bdb9" }}>
+        <div style={{ fontSize: 24, letterSpacing: 4, color: "#b3ac9e" }}>
           DAN EDWARDS / STAFF SOFTWARE ENGINEER, INFINITE RED
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", fontSize: 80, lineHeight: 1.02, letterSpacing: -3 }}>
           <span>I take mobile products from architecture to the&nbsp;</span>
-          <span style={{ color: "#dcae5c" }}>App Store,&nbsp;</span>
+          <span style={{ color: "#ff3fcf" }}>App Store,&nbsp;</span>
           <span>and keep them shipping.</span>
         </div>
-        <div style={{ fontSize: 24, letterSpacing: 4, color: "#a9bdb9" }}>
+        <div style={{ fontSize: 24, letterSpacing: 4, color: "#b3ac9e" }}>
           DANEDWARDS.US
         </div>
       </div>

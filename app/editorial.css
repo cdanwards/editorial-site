@@ -9,16 +9,22 @@
 }
 
 .ed {
-  --bg: #f6f1e7;
-  --ink: #143433;
-  --ink-soft: #4a6462;
-  --rule: #d9d0bd;
-  --accent: #7d5c2e; /* mustard, darkened for small text on the light page */
-  --accent-bright: #9c7643;
-  --hot: #853e56;
+  /* Poster palettes from the Kittl future medieval article. Light is
+     "doom": black ink on acid yellow, signal-red ornament, cobalt accents.
+     Dark is "night": bone ink on black, acid-yellow ornament, hot magenta
+     accents. Ink, ink-soft and --hot pass WCAG AA on their page color;
+     --accent-bright is only for large type and ornament (3:1 or better). */
+  --bg: #f2c81f;
+  --ink: #0d0d0d;
+  --ink-soft: #3a320c;
+  --rule: #c9a417;
+  --accent: #0d0d0d;
+  --accent-bright: #c4150a;
+  --hot: #1f2bd1;
 
   --pad: clamp(1.25rem, 4vw, 4rem);
   --display: var(--font-display), Georgia, serif;
+  --gothic: var(--font-gothic), var(--font-display), Georgia, serif;
   --text: var(--font-text), system-ui, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
 
@@ -33,23 +39,23 @@
 
 @media (prefers-color-scheme: dark) {
   .ed {
-    --bg: #143433;
-    --ink: #f3ecdd;
-    --ink-soft: #a9bdb9;
-    --rule: #2b4f4d;
-    --accent: #dcae5c;
-    --accent-bright: #dcae5c;
-    --hot: #e39ab3;
+    --bg: #0d0c0b;
+    --ink: #efe8da;
+    --ink-soft: #b3ac9e;
+    --rule: #2e2b27;
+    --accent: #e8d21d;
+    --accent-bright: #e8d21d;
+    --hot: #ff3fcf;
   }
 }
 
 /* Match the page color on <html> so overscroll does not flash white. */
 html {
-  background: #f6f1e7;
+  background: #f2c81f;
 }
 @media (prefers-color-scheme: dark) {
   html {
-    background: #143433;
+    background: #0d0c0b;
   }
 }
 
@@ -87,19 +93,32 @@ html {
 
 /* ---------------------------------------------------------------- header */
 
+/* A newspaper-style masthead: the name in blackletter, centered over the
+   nav, closed by a double rule. */
 .ed-header {
-  padding-block: 1.5rem;
-  align-items: baseline;
+  padding-block: 1.5rem 1rem;
+  justify-items: center;
+  row-gap: 0.75rem;
 }
 .ed-header .ed-name {
-  grid-column: 1 / span 6;
+  grid-column: 1 / -1;
+  font-family: var(--gothic);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink);
+  filter: url(#ed-ink);
 }
 .ed-nav {
-  grid-column: 7 / -1;
+  grid-column: 1 / -1;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: clamp(1rem, 3vw, 2.5rem);
+  width: 100%;
+  padding-block: 0.6rem;
+  border-block: 3px double var(--ink);
 }
 .ed-nav a,
 .ed-link {
@@ -410,10 +429,16 @@ html {
   margin: 0 0 1.25rem;
   max-width: 38em;
 }
-.ed-about .ed-portrait {
+.ed-about .ed-portrait-frame {
   grid-column: 10 / -1;
   margin-top: clamp(2rem, 6vh, 4rem);
   align-self: start;
+  position: relative;
+}
+.ed-about .ed-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
   filter: grayscale(1) contrast(1.05);
   transition: filter 0.4s ease;
 }
@@ -460,7 +485,7 @@ html {
 .ed-more li {
   border-bottom: 1px solid var(--rule);
 }
-.ed-more a {
+.ed-more-row {
   align-items: baseline;
   padding-block: 1.1rem;
 }
@@ -619,8 +644,8 @@ html {
   .ed-block aside {
     margin-top: 0.9rem;
   }
-  .ed-about .ed-portrait {
-    grid-column: 1 / span 5;
+  .ed-about .ed-portrait-frame {
+    grid-column: 2 / span 5;
     grid-row: 2;
   }
 }
@@ -648,4 +673,274 @@ html {
 ::view-transition-group(*) {
   animation-duration: 0.45s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ------------------------------------------------------- future medieval */
+
+/* Blackletter is an accent: a few words at a time (masthead, section names,
+   "App Store", drop caps), always next to Fraunces or Instrument Sans. */
+
+.ed-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Paper grain over the whole page. Overlay blending lightens and darkens
+   around mid gray, so one texture works on both color schemes. */
+.ed::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* The hero is the one symmetrical, framed section. Everything after it
+   returns to the 12-column grid. */
+.ed-hero {
+  --c: clamp(72px, 10vw, 150px); /* corner ornament size */
+  position: relative;
+  text-align: center;
+  padding-top: calc(var(--c) + clamp(1rem, 4vh, 3rem));
+  margin-bottom: clamp(2rem, 6vh, 4rem);
+}
+.ed-hero > :not(.ed-frame) {
+  padding-inline: calc(var(--c) * 0.5);
+}
+.ed-hero .ed-lede {
+  grid-column: 3 / span 8;
+  justify-self: center;
+}
+.ed-hero h1 em {
+  font-family: var(--gothic);
+  font-style: normal;
+  color: var(--hot);
+  font-size: 1.08em;
+  letter-spacing: 0;
+}
+
+.ed-frame {
+  position: absolute;
+  inset: clamp(1rem, 3vh, 2rem) var(--pad) 0;
+  border: 1px solid var(--accent-bright);
+  pointer-events: none;
+}
+/* The vine's trunk sits 5% in from its box, so pulling the box out by 5%
+   lays the trunk on the frame's border. */
+.ed-vine {
+  position: absolute;
+  width: var(--c);
+  height: var(--c);
+  color: var(--accent-bright);
+  --out: calc(var(--c) * -0.05);
+}
+.ed-vine-tl { top: var(--out); left: var(--out); }
+.ed-vine-tr { top: var(--out); right: var(--out); transform: scaleX(-1); }
+.ed-vine-bl { bottom: var(--out); left: var(--out); transform: scaleY(-1); }
+.ed-vine-br { bottom: var(--out); right: var(--out); transform: scale(-1); }
+
+/* Section names on the home page, set as rubrics: red, as in a manuscript. */
+.ed-section-head h2,
+.ed-currently h2,
+.ed-contact h2 {
+  font-family: var(--gothic);
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hot);
+  filter: url(#ed-ink);
+}
+
+/* Illuminated initial on each case study's standfirst. */
+.ed-standfirst::first-letter {
+  float: left;
+  font-family: var(--gothic);
+  font-weight: 500;
+  font-size: 3.3em;
+  line-height: 0.8;
+  margin: 0.08em 0.14em 0 0;
+  padding: 0.08em 0.12em 0.04em;
+  border: 1px solid var(--accent-bright);
+  color: var(--hot);
+}
+
+@media (max-width: 760px) {
+  .ed-hero .ed-lede {
+    grid-column: 1 / -1;
+  }
+  .ed-hero > :not(.ed-frame) {
+    padding-inline: calc(var(--c) * 0.6);
+  }
+}
+
+
+/* --------------------------------------------- blackletter in components */
+
+/* Short labels and names elsewhere on the site, set in blackletter.
+   Each is five words or fewer. */
+
+.ed-work .ed-num,
+.ed-focus .ed-focus-title,
+.ed-more .ed-more-title,
+.ed-block h2,
+.ed-next > .ed-label,
+.ed-resume h1,
+.ed-resume-head,
+.ed-job h3,
+.ed-skill h3 {
+  font-family: var(--gothic);
+  font-style: normal;
+  font-weight: 500;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+}
+
+.ed-work .ed-num {
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  color: var(--accent-bright);
+}
+.ed-focus .ed-focus-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+}
+.ed-more .ed-more-title {
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+}
+.ed-block h2,
+.ed-next > .ed-label {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  color: var(--hot);
+  margin-top: 0;
+}
+.ed-resume h1 {
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  filter: url(#ed-ink);
+}
+/* No ink filter here: it would roughen this heading's own top border too. */
+.ed-resume-head {
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  color: var(--hot);
+}
+.ed-job h3 {
+  font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+}
+.ed-skill h3 {
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+
+/* --------------------------------------------------------------- roundels */
+
+/* Dürer knot roundels (see roundel.tsx). Static, cropped by the page edge,
+   and always behind content: the host is its own stacking context and the
+   roundel sits at z-index -1 inside it. Full ornament color where the
+   roundel is clear of text; faint where text crosses it, since bone ink on
+   the dark theme's yellow would not be readable. */
+.ed main {
+  overflow-x: clip;
+}
+.ed-roundel-host {
+  position: relative;
+  isolation: isolate;
+}
+.ed-roundel {
+  --size: clamp(18rem, 36vw, 38rem);
+  position: absolute;
+  z-index: -1;
+  width: var(--size);
+  aspect-ratio: 1;
+  background: var(--accent-bright);
+  -webkit-mask: var(--knot) center / contain no-repeat;
+  mask: var(--knot) center / contain no-repeat;
+  pointer-events: none;
+}
+.ed-roundel-focus {
+  top: 3rem;
+  right: calc(var(--size) * -0.5);
+  opacity: 0.22;
+}
+.ed-roundel-contact {
+  top: 50%;
+  translate: 0 -50%;
+  right: calc(var(--size) * -0.35);
+  --size: clamp(16rem, 30vw, 30rem);
+}
+/* Sized so the visible part stays right of the standfirst column. */
+.ed-roundel-header {
+  --size: clamp(15rem, 28vw, 30rem);
+  top: clamp(1rem, 4vh, 3rem);
+  right: calc(var(--size) * -0.4);
+}
+/* On phones there is no clear space, so every roundel goes faint. */
+@media (max-width: 760px) {
+  .ed-roundel {
+    opacity: 0.22;
+  }
+}
+
+/* ------------------------------------------------------- corner flourishes */
+
+/* Dürer corner flourishes (see durer.tsx). The traced art is a top-left
+   corner; the other corners mirror it. They sit in clear space, so they use
+   the full ornament color. */
+.ed-flourish {
+  --fsize: clamp(6rem, 10vw, 10rem);
+  position: absolute;
+  width: var(--fsize);
+  aspect-ratio: 1.15;
+  background: var(--accent-bright);
+  -webkit-mask: var(--knot) center / contain no-repeat;
+  mask: var(--knot) center / contain no-repeat;
+  pointer-events: none;
+}
+.ed-flourish-tr { transform: scaleX(-1); }
+.ed-flourish-bl { transform: scaleY(-1); }
+.ed-flourish-br { transform: scale(-1); }
+
+/* Diagonal pairs around a block of content: the leaf outside the top-left
+   corner and its mirror outside the bottom-right corner. */
+.ed-diag {
+  position: relative;
+}
+.ed-flourish-diag {
+  --fsize: clamp(4rem, 6vw, 6.5rem);
+}
+/* The hero pads its children to clear the frame's corner vines; the lede is
+   narrow enough not to need it, and the padding would push its flourishes
+   away from the text. */
+@media (min-width: 761px) {
+  .ed-hero .ed-lede {
+    padding-inline: 0;
+  }
+}
+.ed-flourish-diag.ed-flourish-tl {
+  top: calc(var(--fsize) * -0.4);
+  left: calc(var(--fsize) * -0.8);
+}
+.ed-flourish-diag.ed-flourish-br {
+  bottom: calc(var(--fsize) * -0.4);
+  right: calc(var(--fsize) * -0.8);
+}
+
+/* Portrait: a single flourish on its top-right corner. */
+.ed-flourish-portrait {
+  --fsize: clamp(3.5rem, 5.5vw, 5.5rem);
+  top: calc(var(--fsize) * -0.45);
+  right: calc(var(--fsize) * -0.45);
+}
+
+/* On phones there is no margin outside the text for the diagonal pairs. */
+@media (max-width: 760px) {
+  .ed-flourish-diag {
+    display: none;
+  }
 }

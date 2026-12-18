@@ -22,7 +22,7 @@ Dan Edwards is a Staff Software Engineer with over ten years of experience build
 
 ## More projects
 
-- [HeyNbr](https://github.com/cdanwards/heynbr): A SaaS platform for neighborhood associations and HOAs, with subdomain-based multi-tenancy, built with React, TypeScript, Express, tRPC, PostgreSQL, and Prisma
+- HeyNbr: A SaaS platform for neighborhood associations and HOAs, with subdomain-based multi-tenancy, built with React, TypeScript, Express, tRPC, PostgreSQL, and Prisma
 - [Inspiration](https://github.com/cdanwards/Inspiration): A mobile app to help process feelings, built with React Native, Expo, Kotlin, and Swift
 - [Simple Honest Games](https://github.com/cdanwards/simple-honest-games): Browser-based learning games for young kids, with zero dependencies
 - [Psychosocial](https://github.com/cdanwards/psychosocial): A parody social media platform with a metal-inspired interface, built with React, Node.js, Express, and MongoDB
