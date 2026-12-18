@@ -218,6 +218,10 @@ html {
   font-weight: 400;
   font-variation-settings: "opsz" 144, "SOFT" 100;
   text-wrap: balance;
+  /* Hover takes the weight from 400 to 620, which widens the text. Keeping
+     resting lines within 90% of the column leaves room for that, so a title
+     never rewraps mid-transition. */
+  max-width: 90%;
   transition: font-weight 0.3s ease, font-variation-settings 0.3s ease,
     color 0.2s ease, translate 0.3s ease;
 }
