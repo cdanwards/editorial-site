@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { DiagonalFlourishes, Flourish } from "../durer";
 
 export const metadata: Metadata = {
   title: "About",
@@ -15,7 +16,8 @@ export default function About() {
         Staff engineer, dad, and a Magic player on the side.
       </h1>
 
-      <div className="ed-bio">
+      <div className="ed-bio ed-diag">
+        <DiagonalFlourishes knot="5-shield" />
         <p>
           I am a staff software engineer at Infinite Red with over ten years
           of experience building and shipping production apps for web and
@@ -45,13 +47,16 @@ export default function About() {
         </p>
       </div>
 
-      <Image
-        className="ed-portrait"
-        src="/headshot.jpg"
-        alt="Dan Edwards"
-        width={320}
-        height={400}
-      />
+      <div className="ed-portrait-frame">
+        <Image
+          className="ed-portrait"
+          src="/headshot.jpg"
+          alt="Dan Edwards"
+          width={320}
+          height={400}
+        />
+        <Flourish knot="1-heart" corner="tr" place="portrait" />
+      </div>
 
     </article>
   );

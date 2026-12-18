@@ -5,6 +5,7 @@ Dan Edwards' personal site: a type-led editorial portfolio with case studies, an
 ## Features
 
 - Large expressive headlines set in Fraunces, a variable font whose weight and softness change on scroll and hover
+- Blackletter accents in Grenze Gotisch: a newspaper-style masthead, section names and short titles, and an illuminated drop cap on case studies
 - Case studies with margin notes and pull quotes
 - Page-to-page view transitions in plain CSS, where a project title grows into its case study headline
 - Light and dark color schemes that follow the system setting
@@ -16,7 +17,7 @@ Dan Edwards' personal site: a type-led editorial portfolio with case studies, an
 - Next.js 14 (App Router) and React 18
 - TypeScript
 - Plain CSS for layout, type and motion, with Tailwind for the base reset
-- `next/font` for Fraunces, Instrument Sans and JetBrains Mono
+- `next/font` for Fraunces, Grenze Gotisch, Instrument Sans and JetBrains Mono
 
 ## Pages
 

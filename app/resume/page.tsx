@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EDUCATION, EXPERIENCE, Job, SKILLS } from "../content";
+import { Roundel } from "../durer";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -32,7 +33,8 @@ function Entry({ job }: { job: Job }) {
 
 export default function Resume() {
   return (
-    <article className="ed-grid ed-article ed-resume">
+    <article className="ed-grid ed-article ed-resume ed-roundel-host">
+      <Roundel knot="4-circles" place="header" />
       <h1>Resume</h1>
       <p className="ed-download">
         <a className="ed-link ed-label" href="/dan-edwards-resume.pdf" download>

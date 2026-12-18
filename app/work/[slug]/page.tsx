@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PROJECTS } from "../../content";
+import { DiagonalFlourishes, Roundel, knotFor } from "../../durer";
 
 interface Params {
   params: { slug: string };
@@ -36,6 +37,8 @@ export default function CaseStudy({ params }: Params) {
   const showDrafts = process.env.NODE_ENV === "development";
   const blocks = project.blocks.filter((b) => showDrafts || !b.draft);
   const [first, ...rest] = blocks;
+  // The closing block gets the second diagonal pair (the standfirst has the first).
+  const last = blocks[blocks.length - 1];
 
   const renderBlock = (b: (typeof project.blocks)[number]) => (
     <section
@@ -43,13 +46,21 @@ export default function CaseStudy({ params }: Params) {
       className={`ed-block${b.draft ? " ed-draft" : ""}`}
     >
       {b.heading && <h2 className="ed-label">{b.heading}</h2>}
-      <p>{b.text}</p>
+      {b === last ? (
+        <p className="ed-diag">
+          {b.text}
+          <DiagonalFlourishes knot={knotFor(index + 2)} />
+        </p>
+      ) : (
+        <p>{b.text}</p>
+      )}
       {b.note && <aside>{b.note}</aside>}
     </section>
   );
 
   return (
-    <article className="ed-grid ed-article">
+    <article className="ed-grid ed-article ed-roundel-host">
+      <Roundel knot={knotFor(index)} place="header" />
       <a className="ed-label ed-link ed-back" href="/#work">
         Back to all work
       </a>
@@ -75,7 +86,10 @@ export default function CaseStudy({ params }: Params) {
         </div>
       </dl>
 
-      <p className="ed-standfirst">{project.standfirst}</p>
+      <p className="ed-standfirst ed-diag">
+        {project.standfirst}
+        <DiagonalFlourishes knot={knotFor(index + 1)} />
+      </p>
 
       {first && renderBlock(first)}
       {project.pull && (
